@@ -1,12 +1,21 @@
 (function (global) {
   "use strict";
 
+  /*
+   * VIEW LAYER
+   * ----------
+   * This file turns data into safe HTML and controls feedback widgets.
+   * It contains no localStorage access and no business rules.
+   */
+
+  // Converts untrusted text before it is inserted with innerHTML.
   function escapeHtml(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (character) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character];
     });
   }
 
+  // Formats an ISO date as French day, date and month text.
   function formatDate(date) {
     return new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", month: "short" }).format(new Date(date + "T12:00:00"));
   }
@@ -15,6 +24,7 @@
     return '<div class="route-line"><span>' + escapeHtml(trip.departure) + '</span><i aria-hidden="true"></i><span>' + escapeHtml(trip.destination) + '</span></div>';
   }
 
+  // Produces the reusable trip card shown on home and search pages.
   function tripCard(trip, options) {
     const compact = options && options.compact;
     return '<article class="trip-card">' +
@@ -32,6 +42,7 @@
       '<a class="button button-primary" href="reserver.html?trip=' + encodeURIComponent(trip.id) + '">Choisir ce trajet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>';
   }
 
+  // Highlights invalid fields and moves keyboard focus to the first problem.
   function showFieldErrors(form, errors) {
     form.querySelectorAll(".field-error").forEach(function (element) { element.textContent = ""; });
     form.querySelectorAll("[aria-invalid='true']").forEach(function (element) { element.removeAttribute("aria-invalid"); });
@@ -55,6 +66,7 @@
     element.textContent = message;
   }
 
+  // Shows a temporary fixed status message and resets its timeout on repeat.
   function showToast(message) {
     const toast = document.getElementById("toast");
     if (!toast) return;

@@ -1,6 +1,13 @@
 (function (global) {
   "use strict";
 
+  /*
+   * DATA MODEL
+   * ----------
+   * This file owns all browser-local data. The controller asks this object
+   * for trips and bookings, and never reads or writes localStorage directly.
+   * Keys are versioned so future stored formats can migrate safely.
+   */
   const KEYS = {
     trips: "greenmobility.trips.v1",
     bookings: "greenmobility.bookings.v1"
@@ -14,6 +21,8 @@
   const DRIVERS = ["Yasmine Ben Ali", "Sami Trabelsi", "Amira Gharbi", "Malek Ben Amor", "Ines Jlassi", "Rayan Kacem"];
   const DISTANCES = [145, 22, 68, 132, 18, 58, 145, 115, 68, 165, 270, 58];
 
+  // Creates a date relative to today. hour is optional and lets demo trips
+  // include a specific departure time.
   function localDate(offset, hour) {
     const date = new Date();
     date.setDate(date.getDate() + offset);
@@ -21,6 +30,7 @@
     return date.toISOString().slice(0, 10);
   }
 
+  // Generates fictional initial content only on a first visit.
   function createDemoTrips() {
     return ROUTES.map(function (route, index) {
       return {
@@ -41,6 +51,8 @@
     });
   }
 
+  // Reads and validates JSON. Invalid stored data produces a useful error
+  // instead of silently crashing the interface.
   function read(key, fallback) {
     const raw = global.localStorage.getItem(key);
     if (raw === null) return fallback;
@@ -51,6 +63,7 @@
     }
   }
 
+  // Writes a complete value atomically at one localStorage key.
   function write(key, value) {
     try {
       global.localStorage.setItem(key, JSON.stringify(value));
@@ -59,11 +72,13 @@
     }
   }
 
+  // Initializes demo trips and an empty booking list only when missing.
   function initialize() {
     if (global.localStorage.getItem(KEYS.trips) === null) write(KEYS.trips, createDemoTrips());
     if (global.localStorage.getItem(KEYS.bookings) === null) write(KEYS.bookings, []);
   }
 
+  // Builds a readable, unique reference for offers and reservations.
   function makeReference(prefix) {
     return prefix + "-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 7).toUpperCase();
   }
@@ -76,6 +91,7 @@
     return read(KEYS.bookings, []);
   }
 
+  // Offer operations mutate the trips array and persist the full array.
   function createOffer(data) {
     const trips = getTrips();
     const trip = Object.assign({}, data, {
@@ -117,6 +133,8 @@
     write(KEYS.trips, getTrips().filter(function (trip) { return trip.id !== id; }));
   }
 
+  // Booking operations check availability, duplicates and past departure
+  // times before changing both the trip and booking collections.
   function makeBooking(data) {
     const trips = getTrips();
     const trip = trips.find(function (item) { return item.id === data.tripId; });

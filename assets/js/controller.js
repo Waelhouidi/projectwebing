@@ -1,10 +1,17 @@
 (function (global) {
   "use strict";
 
+  /*
+   * CONTROLLER LAYER
+   * ----------------
+   * Each page is selected by body[data-page]. Page-specific functions attach
+   * events, read Model data and send prepared content to the View.
+   */
   const Model = global.GreenMobility.Model;
   const View = global.GreenMobility.View;
   const CO2_PER_KM = 0.12;
 
+  // Marks the active page and enables the mobile menu toggle.
   function setNavigation(page) {
     document.querySelectorAll("[data-nav]").forEach(function (link) {
       if (link.dataset.nav === page) link.setAttribute("aria-current", "page");
@@ -18,6 +25,7 @@
     });
   }
 
+  // Delegates detail-button clicks and opens the native dialog.
   function wireDetails(container) {
     const dialog = document.getElementById("trip-dialog");
     const detail = document.getElementById("trip-detail");
@@ -38,6 +46,7 @@
     });
   }
 
+  // Configures and opens a shared confirmation dialog before a destructive action.
   function confirmAction(dialog, message, actionLabel, action) {
     const actionButton = dialog.querySelector("[data-confirm-action]");
     dialog.querySelector("#confirm-message").textContent = message;
@@ -49,6 +58,7 @@
     dialog.showModal();
   }
 
+  // Initializes the home page statistics, carousel and detail dialogs.
   function initHome() {
     const trips = Model.getTrips().filter(function (trip) { return Model.isFuture(trip) && trip.seatsAvailable > 0; });
     const bookings = Model.getBookings().filter(function (booking) { return !booking.cancelled; });
@@ -84,6 +94,7 @@
     wireDetails(container);
   }
 
+  // Binds every search field to live filtering and sorting.
   function initSearch() {
     const container = document.getElementById("trip-results");
     const fields = {
@@ -128,6 +139,7 @@
     render();
   }
 
+  // Reads the offer form and returns both field errors and normalized values.
   function readOffer(form) {
     const data = Object.fromEntries(new FormData(form).entries());
     const errors = {};
@@ -157,6 +169,7 @@
     };
   }
 
+  // Initializes create/edit offer form validation, preview and submission.
   function initOffer() {
     const form = document.getElementById("offer-form");
     const feedback = document.getElementById("offer-feedback");
@@ -231,6 +244,7 @@
     });
   }
 
+  // Loads the selected trip and handles seat quantity and booking validation.
   function initBooking() {
     const params = new URLSearchParams(global.location.search);
     const tripId = params.get("trip");
@@ -297,6 +311,7 @@
     });
   }
 
+  // Builds booking, offer and safety dashboard lists and cancellation actions.
   function initMine() {
     const bookingsHost = document.getElementById("my-bookings");
     const offersHost = document.getElementById("my-offers");

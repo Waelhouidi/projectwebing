@@ -1,7 +1,9 @@
 import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@14.14.0/+esm";
 
+// Skip all entrance motion when the operating system requests reduced motion.
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Adds one-time reveal effects only while elements enter the viewport.
 function initAnimations() {
   if (reduceMotion) return;
 

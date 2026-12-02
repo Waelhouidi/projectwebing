@@ -1,3 +1,18 @@
+/*
+ * GREEN MOBILITY - STYLESHEET GUIDE
+ * --------------------------------
+ * 1. Design tokens: shared colors, fonts and effects.
+ * 2. Base and accessibility: browser defaults and keyboard navigation.
+ * 3. Layout: reusable containers, header, footer and page sections.
+ * 4. Components: buttons, cards, forms, dialogs and feedback.
+ * 5. Responsive rules: tablet and mobile adaptations.
+ * 6. Motion: animations and reduced-motion support.
+ *
+ * Prefixing a value with -- (for example --green) creates a reusable CSS
+ * custom property. Change it in :root to update the whole interface.
+ */
+
+/* 1. DESIGN TOKENS */
 :root {
   color-scheme: light;
   --ink: #1d2b24;
@@ -15,6 +30,9 @@
   text-rendering: optimizeLegibility;
 }
 
+/* 2. BASE & ACCESSIBILITY
+   box-sizing keeps width calculations predictable: padding and borders are
+   included inside an element's declared width. */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-size: 15px; line-height: 1.6; }
@@ -28,6 +46,8 @@ button { color: inherit; }
 .skip-link { position: absolute; z-index: 20; top: 8px; left: 8px; padding: 10px 14px; transform: translateY(-150%); color: var(--white); background: var(--ink); border-radius: 8px; }
 .skip-link:focus { transform: translateY(0); }
 
+/* 3. GLOBAL LAYOUT & HEADER
+   The container limits content to a readable width and centres it. */
 .site-header { position: relative; z-index: 5; border-bottom: 1px solid rgba(30, 52, 39, .07); background: rgba(247, 248, 244, .94); }
 .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 800 17px/1 "Manrope", sans-serif; letter-spacing: -.7px; white-space: nowrap; }
@@ -38,6 +58,9 @@ button { color: inherit; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--green-dark); background: #eaf1e9; }
 .menu-toggle { display: none; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
 
+/* 4. HOME PAGE HERO
+   hero-grid creates the two-column desktop composition; its mobile override
+   changes the layout to one column. */
 .hero { position: relative; overflow: hidden; background: #f0f4eb; }
 .hero-grid { min-height: 476px; display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 54px; padding-block: 62px 68px; }
 .hero-copy { position: relative; z-index: 1; }
@@ -49,6 +72,10 @@ h1, h2, h3 { font-family: "Manrope", "Segoe UI", sans-serif; }
 .hero h1 span { color: var(--green); }
 .hero-copy > p { max-width: 450px; margin-bottom: 25px; color: #66746b; font-size: 16px; }
 .hero-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+
+/* REUSABLE ACTIONS
+   .button provides the shared shape and hover motion. Color variants only
+   change visual emphasis; they do not change layout or behaviour. */
 .button { min-height: 46px; display: inline-flex; justify-content: center; align-items: center; gap: 12px; padding: 11px 18px; border: 1px solid transparent; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 700; transition: transform .18s ease, background .18s ease, box-shadow .18s ease, border-color .18s ease; }
 .button:hover { transform: translateY(-2px); }
 .button-primary { color: var(--white); background: var(--green); box-shadow: 0 6px 15px rgba(46, 118, 84, .14); }
@@ -79,6 +106,7 @@ h1, h2, h3 { font-family: "Manrope", "Segoe UI", sans-serif; }
 .art-caption { position: absolute; z-index: 2; right: 21px; bottom: 17px; display: flex; align-items: center; gap: 8px; color: #fff; font-size: 10px; text-shadow: 0 1px 5px rgba(0,0,0,.2); }
 .art-caption strong { font-weight: 700; }.caption-icon { font-size: 19px; color: #ffda84; }
 
+/* HOME STATISTICS & CONTENT SECTIONS */
 .stats-strip { border-block: 1px solid #e6e9e0; background: #fff; }
 .stats-grid { min-height: 110px; display: grid; grid-template-columns: repeat(3, 1fr) 1.4fr; align-items: center; gap: 22px; }
 .stats-grid > div { display: flex; align-items: baseline; gap: 9px; }
@@ -97,6 +125,10 @@ h1, h2, h3 { font-family: "Manrope", "Segoe UI", sans-serif; }
 .icon-green { color: var(--green); background: #e8f2e9; }.icon-yellow { color: #aa7b28; background: #fbf0d7; }.icon-lilac { color: #786290; background: #f0eafa; }
 .benefit-card h3 { margin-bottom: 7px; font-size: 15px; letter-spacing: -.3px; }.benefit-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
 .carousel-controls { display: flex; gap: 8px; }
+
+/* REUSABLE TRIP CARD
+   The card is kept compact and .route-line truncates long city names instead
+   of breaking the grid. Its focus-within state improves keyboard visibility. */
 .icon-button { width: 36px; height: 36px; display: inline-grid; place-items: center; padding: 0; border: 1px solid #dce2da; border-radius: 50%; color: var(--ink); background: white; cursor: pointer; font-size: 16px; transition: color .16s ease, background .16s ease, border .16s ease; }
 .icon-button:hover { border-color: var(--green); color: white; background: var(--green); }
 .trip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
@@ -123,11 +155,15 @@ h1, h2, h3 { font-family: "Manrope", "Segoe UI", sans-serif; }
 .cta-band .button { position: relative; z-index: 1; }
 .cta-decoration { position: absolute; top: -48px; right: 180px; color: rgba(255,255,255,.08); font-size: 210px; line-height: 1; }
 
+/* FOOTER */
 .site-footer { border-top: 1px solid #e5e9e2; background: #f1f3ee; }
 .footer-inner { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .footer-brand { font-size: 14px; }.footer-brand .brand-mark { width: 27px; height: 27px; font-size: 14px; }
 .footer-inner p, .footer-inner > span { margin: 0; color: #7d8880; font-size: 10px; }
 
+/* 5. INNER PAGE STRUCTURE
+   .page-main creates the consistent vertical spacing used by search, offer,
+   booking and dashboard pages. */
 .page-main { min-height: calc(100vh - 161px); padding-block: 51px 82px; }
 .page-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 29px; }
 .page-heading h1 { margin-top: 8px; font-size: clamp(30px, 4vw, 39px); }.page-heading p { margin: 9px 0 0; color: var(--muted); font-size: 13px; }
@@ -145,6 +181,10 @@ h1, h2, h3 { font-family: "Manrope", "Segoe UI", sans-serif; }
 .empty-state { padding: 52px 20px; border: 1px dashed #d5ddd3; border-radius: 12px; text-align: center; background: rgba(255,255,255,.55); }
 .empty-state h2 { margin: 11px 0 4px; font-size: 21px; }.empty-state p { margin: 0 0 18px; color: var(--muted); font-size: 12px; }
 .empty-icon { width: 42px; height: 42px; display: inline-grid; place-items: center; border-radius: 13px; color: var(--green); background: #eaf3ec; font-size: 23px; }
+
+/* DIALOGS
+   Native <dialog> elements provide focus management and an accessible modal
+   backdrop. ::backdrop styles the dimmed layer behind the dialog. */
 .detail-dialog, .confirm-dialog { width: min(510px, calc(100% - 32px)); max-width: none; padding: 0; border: 0; border-radius: 16px; box-shadow: 0 22px 80px rgba(15, 33, 22, .25); }
 .detail-dialog[open], .confirm-dialog[open] { animation: dialog-enter .24s cubic-bezier(.2, .75, .25, 1) both; }
 .detail-dialog::backdrop, .confirm-dialog::backdrop { background: rgba(25, 38, 29, .48); backdrop-filter: blur(4px); animation: backdrop-enter .2s ease both; }
@@ -163,6 +203,9 @@ h1, h2, h3 { font-family: "Manrope", "Segoe UI", sans-serif; }
 .detail-facts > div span, .detail-facts > div strong { display: block; }.detail-facts > div span { color: var(--muted); font-size: 10px; }.detail-facts > div strong { margin-top: 2px; font-size: 12px; }
 .detail-notes { margin: 16px 0 20px; }.detail-notes strong { font-size: 11px; }.detail-notes p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
 
+/* FORMS
+   Labels are flex containers so the title, input and error occupy a stable
+   vertical flow. field-grid collapses to one column on small screens. */
 .form-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; align-items: start; gap: 20px; }
 .form-card { padding: 25px; border: 1px solid #e5e9e3; border-radius: 12px; background: white; }
 .form-section + .form-section { margin-top: 25px; padding-top: 23px; border-top: 1px solid #edf0eb; }
@@ -215,6 +258,9 @@ h1, h2, h3 { font-family: "Manrope", "Segoe UI", sans-serif; }
 .method-note { margin: 13px 0 0; color: #8a948c; font-size: 9px; }
 .toast { position: fixed; z-index: 10; right: 22px; bottom: 20px; max-width: min(390px, calc(100% - 40px)); padding: 12px 17px; transform: translateY(15px); border-radius: 9px; color: white; background: #263d2e; box-shadow: var(--shadow); opacity: 0; pointer-events: none; font-size: 12px; transition: opacity .2s ease, transform .2s ease; }.toast.is-visible { transform: translateY(0); opacity: 1; }
 
+/* 6. MOTION
+   These keyframes animate separate visual elements. @prefers-reduced-motion
+   near the end disables motion for users who have requested this preference. */
 @keyframes sun-glow { 50% { box-shadow: 0 0 0 20px rgba(242, 200, 117, .1); } }
 @keyframes card-float { 50% { transform: translateY(-5px); } }
 @keyframes dialog-enter { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
